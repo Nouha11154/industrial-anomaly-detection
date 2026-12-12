@@ -10,11 +10,11 @@ consumer = KafkaConsumer(
     bootstrap_servers=['localhost:9092'],
     auto_offset_reset='earliest',
     enable_auto_commit=True,
-    api_version=(3, 0, 0),  # <--- Ajoute cette ligne ici
+    api_version=(3, 0, 0),  # Version fixée : évite l'auto-détection du broker (erreur NoBrokersAvailable avec Kafka sous Docker)
     value_deserializer=lambda x: json.loads(x.decode('utf-8'))
 )
 
-print("👂 En écoute des messages Kafka...")
+print(" En écoute des messages Kafka...")
 
 for message in consumer:
     data = message.value
