@@ -5,7 +5,7 @@ from kafka import KafkaProducer
 
 producer = KafkaProducer(
     bootstrap_servers=['localhost:9092'],
-    api_version=(3, 0, 0),  # <--- Ajoute cette ligne ici
+    api_version=(3, 0, 0),  # Version fixée : évite l'auto-détection du broker (erreur NoBrokersAvailable avec Kafka sous Docker)
     value_serializer=lambda x: json.dumps(x).encode('utf-8')
 )
 
